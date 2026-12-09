@@ -6,20 +6,16 @@ Status: **selesai dikerjakan dan diverifikasi**.
 ## Konteks
 
 Tugas mini project dari mentor setelah materi Supervised Learning (KNN, Logistic
-Regression, Decision Tree, Random Forest, Model Evaluation & Tuning). Diminta
-dikerjakan di rumah lalu didiskusikan di kelas, **dengan penjelasan/presentasi**.
+Regression, Decision Tree, Random Forest, Model Evaluation & Tuning). Dikerjakan
+di rumah sebagai latihan mandiri.
 
 Keputusan yang disepakati bersama user:
 
 1. **Dataset: Telco Customer Churn** (Kaggle, `blastchar`) — bukan dataset lokal yang
    sudah ada (heart/housing/Iris), supaya bukan mengulang materi.
-2. **Presentasi langsung dari notebook di VS Code** (bukan PPT).
-3. **Durasi 8–10 menit.**
-4. **Streamlit tidak dipresentasikan.** User merasa tidak siap menjelaskannya, jadi
-   dashboard hanya artefak pendukung dan tidak ditampilkan saat maju.
-5. Struktur & gaya mengikuti project sebelumnya (`project spotify`): folder
-   `raw`/`clean`, notebook berurutan, pola **Hook → Angka → Makna → Rekomendasi**,
-   README dengan bagian "Keputusan penting" dan "Keterbatasan".
+2. Struktur & gaya mengikuti project sebelumnya (`project spotify`): folder
+   `raw`/`clean`, notebook berurutan, README dengan bagian "Keputusan penting" dan
+   "Keterbatasan".
 
 ## Strategi yang dipakai
 
@@ -45,7 +41,7 @@ project ML Supervised/
 │   ├── raw/telco_churn.csv
 │   └── clean/{churn_clean.csv, churn_features.joblib}
 ├── models/churn_model.joblib
-├── notebooks/01..06 (sudah dieksekusi, ada output & grafik)
+├── notebooks/01..05 (sudah dieksekusi, ada output & grafik)
 ├── app/app.py + .streamlit/config.toml
 ├── build/{gen_part1.py, gen_part2.py, metrics.json}
 ├── docs/plan.md
@@ -63,7 +59,7 @@ project ML Supervised/
 | `OneHotEncoder(drop="first")` | Menghindari dummy trap untuk Logistic Regression |
 | RF tanpa scaling, KNN/LogReg dengan scaling | Sesuai sifat algoritmanya |
 | Threshold dipilih dari prediksi **out-of-fold** | Data uji tidak boleh dipakai untuk keputusan apa pun |
-| Simpan `churn_features.joblib` dan `churn_model.joblib` | Notebook 06 & dashboard tidak perlu mengulang training |
+| Simpan `churn_features.joblib` dan `churn_model.joblib` | Notebook 05 & dashboard tidak perlu mengulang training |
 
 ## Temuan yang mengubah rencana
 
@@ -115,7 +111,7 @@ kolom asli. Ini juga lebih mudah dibaca daripada menalar kombinasi kolom one-hot
 
 ## Verifikasi (sudah dijalankan)
 
-1. Notebook 01–06 dieksekusi berurutan dengan `jupyter nbconvert --execute`,
+1. Notebook 01–05 dieksekusi berurutan dengan `jupyter nbconvert --execute`,
    **tanpa error**, dan seluruh grafik tersimpan di dalam notebook.
 2. Assert kunci lulus: tidak ada NaN, `customerID` tidak ada, target 0/1,
    `TotalCharges` numerik, jumlah baris tetap 7.043 (tidak ada data hilang).

@@ -6,7 +6,7 @@ Prediksi pelanggan yang akan berhenti berlangganan (**churn**) memakai dataset
 Telco Customer Churn: 7.043 pelanggan, 21 kolom, churn rate 26,5%.
 
 Project ini menekankan **alur berpikir**, bukan mengejar akurasi: setiap keputusan
-punya alasan tertulis, setiap angka di presentasi bisa ditelusuri ke notebook.
+punya alasan tertulis, setiap angka bisa ditelusuri ke notebook.
 
 ## Alur pengerjaan
 
@@ -17,8 +17,7 @@ punya alasan tertulis, setiap angka di presentasi bisa ditelusuri ke notebook.
 | 3 | `notebooks/03_feature_engineering.ipynb` | Split **sebelum** encoding & scaling, One-Hot + StandardScaler (fit di train saja), simpan `churn_features.joblib` |
 | 4 | `notebooks/04_eda_churn.ipynb` | 4 temuan: churn di 6 bulan pertama, kontrak bulanan, "bukan harga", tiga penanda risiko |
 | 5 | `notebooks/05_modeling_evaluasi.ipynb` | Baseline naif → LogReg/KNN/RF → tuning → threshold → evaluasi → dibandingkan dengan aturan sederhana → simpan model |
-| 6 | `notebooks/06_storytelling.ipynb` | 3 cerita utuh (Hook → Angka → Makna → Rekomendasi) + **naskah presentasi 8–10 menit** + antisipasi pertanyaan |
-| 7 | `app/app.py` | Dashboard Streamlit (opsional): coba prediksi, evaluasi model, lihat data |
+| 6 | `app/app.py` | Dashboard Streamlit (opsional): coba prediksi, evaluasi model, lihat data |
 
 ## Struktur
 
@@ -31,7 +30,7 @@ project ML Supervised/
 │       └── churn_features.joblib            # output notebook 03 (X/y + encoder + scaler)
 ├── models/
 │   └── churn_model.joblib                   # output notebook 05 (model + metrik + threshold)
-├── notebooks/                               # 6 notebook berurutan, sudah dieksekusi
+├── notebooks/                               # 5 notebook berurutan, sudah dieksekusi
 ├── app/app.py                               # dashboard (hanya baca artefak)
 ├── build/                                   # generator notebook & artefak kerja
 ├── docs/plan.md                             # keputusan & catatan verifikasi
@@ -44,7 +43,7 @@ project ML Supervised/
 # 1. Pastikan interpreter Python 3.13 (bukan 3.15)
 python -c "import pandas, sklearn, streamlit; print('siap')"
 
-# 2. Jalankan notebook 01 -> 06 berurutan dari folder notebooks/
+# 2. Jalankan notebook 01 -> 05 berurutan dari folder notebooks/
 #    Notebook 03 membuat churn_features.joblib
 #    Notebook 05 membuat models/churn_model.joblib
 
